@@ -73,7 +73,9 @@ public class RestControllerForItems {
      */
     @GetMapping(value = "api/v1/items/sort", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<List<Item>> getItemsSort() {
-        return null;
+        List<Item> sortedItems = new ArrayList<>(itemList);
+        sortedItems.sort(Comparator.comparing(Item::getPrice).thenComparing(Item::getName));
+        return new ResponseEntity<>(sortedItems, HttpStatus.OK);
     }
 
     /**
